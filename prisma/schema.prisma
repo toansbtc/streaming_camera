@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model account {
+  id       Int    @id @default(autoincrement())
+  userName String
+  passWord String
+}
+
+model cloud {
+  id         Int    @id @default(autoincrement())
+  cloud_name String
+  api_key    String
+  api_secret String
+  folder     String
+  can_upload Boolean
+}
+
+model drive {
+  id           Int    @id @default(autoincrement())
+  folder       String
+  client_email String
+  private_key  String
+  can_upload  Boolean
+}
